@@ -1,0 +1,43 @@
+@model Models.Book
+
+<h2>Tambah Buku</h2>
+
+<form asp-action="Create" asp-controller="Book" method="post">
+    <div>
+        <label asp-for="Title">Judul</label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title" style="color:red"></span>
+    </div>
+
+    <div>
+        <label asp-for="Author">Penulis</label>
+        <input asp-for="Author" />
+        <span asp-validation-for="Author" style="color:red"></span>
+    </div>
+
+    <div>
+        <label asp-for="ISBN">ISBN</label>
+        <input asp-for="ISBN" />
+        <span asp-validation-for="ISBN" style="color:red"></span>
+    </div>
+
+    <div>
+        <label asp-for="PublicationYear">Tahun Terbit</label>
+        <input asp-for="PublicationYear" type="number" />
+        <span asp-validation-for="PublicationYear" style="color:red"></span>
+    </div>
+
+    <div>
+        <label asp-for="Genre">Genre</label>
+        <input asp-for="Genre" />
+        <span asp-validation-for="Genre" style="color:red"></span>
+    </div>
+
+    <button type="submit">Simpan</button>
+</form>
+
+<a href="@Url.Action("Index", "Book")">← Kembali ke daftar</a>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

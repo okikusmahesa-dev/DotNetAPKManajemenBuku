@@ -1,0 +1,38 @@
+@model IEnumerable<Models.Book>
+
+<h2>Daftar Buku</h2>
+<a href="/Book/Create">Tambah Buku</a>
+<table style="border-collapse: collapse; border: 1px solid black;">
+    <thead>
+        <tr>
+            <th style="border: 1px solid black; padding: 5px;">Id</th>
+            <th style="border: 1px solid black; padding: 5px;">Judul</th>
+            <th style="border: 1px solid black; padding: 5px;">Penulis</th>
+            <th style="border: 1px solid black; padding: 5px;">ISBN</th>
+            <th style="border: 1px solid black; padding: 5px;">Tahun Terbit</th>
+            <th style="border: 1px solid black; padding: 5px;">Genre</th>
+            <th style="border: 1px solid black; padding: 5px;">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td style="border: 1px solid black; padding: 5px;">@b.Id</td>
+                <td style="border: 1px solid black; padding: 5px;">@b.Title</td>
+                <td style="border: 1px solid black; padding: 5px;">@b.Author</td>
+                <td style="border: 1px solid black; padding: 5px;">@b.ISBN</td>
+                <td style="border: 1px solid black; padding: 5px;">@b.PublicationYear</td>
+                <td style="border: 1px solid black; padding: 5px;">@b.Genre</td>
+                  <td style="border: 1px solid black; padding: 5px;">
+                    <a asp-action="Details" asp-route-id="@b.Id">📖</a>
+                    <a asp-action="Edit" asp-route-id="@b.Id">✏️</a>
+                    <form asp-action="Delete" asp-route-id="@b.Id" method="post" style="display:inline" 
+                        onsubmit="return confirm('Yakin ingin menghapus buku ini?');">
+                        <button type="submit" style="background:none;border:none;color:red;cursor:pointer;">🗑️</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
